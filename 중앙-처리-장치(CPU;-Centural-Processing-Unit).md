@@ -1,7 +1,4 @@
 
-
-# 중앙 처리 장치(CPU; Centural Processing Unit)
-
 프로세서와 동일한 의미로도 사용되며 Core에 해당하는 핵심 부분이다.
 
 - 내부 버스(Bus)
