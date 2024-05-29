@@ -12,6 +12,8 @@
 
 [함수 호출 규약](함수-호출-규약(Calling-Convention))
 
+[어셈블리어](어셈블리어)
+
 # NASM(Netwide Assembler)
 
 # Debugging
