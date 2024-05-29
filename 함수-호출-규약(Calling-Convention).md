@@ -1,4 +1,4 @@
-# 함수 호출 규약(Calling Convention)
+
  **함수를 호출할 때 파라미터를 어떤 방식으로 전달할지 정해놓은 규약**
 
 - 인자 전달 순서: `left -> right`, `right -> left`
