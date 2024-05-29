@@ -8,6 +8,10 @@
 [레지스터](레지스터)
 
 
-# 호출 규약
+# Assembly
 
 [함수 호출 규약](함수-호출-규약(Calling-Convention))
+
+# NASM(Netwide Assembler)
+
+# Debugging
