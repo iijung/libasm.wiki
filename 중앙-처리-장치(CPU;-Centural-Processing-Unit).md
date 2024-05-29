@@ -1,10 +1,10 @@
 
-프로세서와 동일한 의미로도 사용되며 Core에 해당하는 핵심 부분이다.
-
-- 내부 버스(Bus)
-- 레지스터(Registers)
-- 제어 장치(CU; Control Unit)
-- 산술 및 논리 장치(ALU; Arithmetic Logical Unit)
+> 프로세서와 동일한 의미로도 사용되며 Core에 해당하는 핵심 부분이다.
+> 
+> - 내부 버스(Bus)
+> - 레지스터(Registers)
+> - 제어 장치(CU; Control Unit)
+> - 산술 및 논리 장치(ALU; Arithmetic Logical Unit)
 
 ## 레지스터
 - 데이터를 보관하기 위한 가장 빠른 공간
