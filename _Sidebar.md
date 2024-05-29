@@ -10,9 +10,11 @@
 
 # Assembly
 
-[함수 호출 규약](함수-호출-규약(Calling-Convention))
-
 [어셈블리어](어셈블리어)
+
+[시스템 호출][시스템-호출]
+
+[함수 호출 규약](함수-호출-규약(Calling-Convention))
 
 # NASM(Netwide Assembler)
 
