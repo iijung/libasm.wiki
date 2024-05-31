@@ -25,7 +25,7 @@ sfp `←sp` | sfp `←sp` | sfp `←sp` | sfp | sfp
 rip | rip | rip | rip | rip
   | ret | pop rbp | leave | *에필로그 ←*
 
-### 스택 프레임 매크로 예시 (with nasm)
+# 스택 프레임 매크로 예시 (with nasm)
 ```nasm
 %macro  prologue 1
     push    rbp        ; 이전 베이스 포인터 저장
