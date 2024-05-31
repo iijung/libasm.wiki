@@ -1,84 +1,19 @@
 
  **함수를 호출할 때 파라미터를 어떤 방식으로 전달할지 정해놓은 규약**
+> 아키텍쳐, 운영체제, 컴파일러에 따라 달라지므로 자세한 내용은 [함수 호출 규약 목록](https://en.wikipedia.org/wiki/X86_calling_conventions#List_of_x86_calling_conventions) 참고
+> 
+> 윈도우의 경우 [x64 ABI 규칙](https://learn.microsoft.com/en-us/cpp/build/x64-software-conventions?view=msvc-170) 참고
 
-- 인자 전달 순서: `left -> right`, `right -> left`
-- 인자 전달 방법: `stack` or `reg`
-- 스택 프레임 정리: `caller` or `callee`
+- 매개변수 레지스터: 매개변수를 어떤 레지스터로 전달할지
+  - 64bit 기준 리눅스와 맥은 rdi, rsi, rdx, rcx, r8, r9 순서로 전달되며 7번째 부터는 스택을 통해 전달된다.
+- 매개변수 스택 순서: 매개변수를 스택에 어떤 순서로 쌓을지
+  - `RTL`: Right -> Left 순서로 쌓으므로 오른쪽이 가장 먼저 push 된다.
+  - `LTR`: Left -> Right 순서로 쌓으므로 왼쪽이 가장 먼저 push 된다.
+- 보관 레지스터(Saved Register): 어떤 레지스터들을 보관해야하는지
+  - `Caller Saved`: 호출자가 보관해야하는 휘발성(volatile) 레지스터
+  - `Callee Saved`: 피호출자가 보관해야하는 비휘발성(non-volatile) 레지스터
+- 스택 정리: 호출자와 피호출자가 어떻게 스택을 정리하는지
+  - `Caller`: 호출자가 책임지고 스택 정리
+  - `Callee`: 피호출자가 책임지고 스택 정리
 
-
- | | 호출 규약 | 인자 전달 순서 | 인자 전달 방법 | 정리
--- | -- | -- | -- | --
-32bit | __cdecl | right → left | 스택 | caller
-32bit | __stdcall | right → left | 스택 | callee
-32bit | __fastcall | right → left | ecx, edx | callee
-32bit | __thiscall | right → left | ecx | callee
-64bit | - | right → left | man 2 syscall 참고 | callee
-
-
-## 스택 프레임(Stack Frame)
-
-함수 호출 과정에서 호출되는 함수를 사용하기 위해 할당되는 스택 공간을 의미한다.
-
-- **`sp`(stack pointer)**: 스택 프레임의 끝을 가리키는 스택 포인터
-- **`bp`(base pointer)**: 스택 프레임의 시작을 가리키는 베이스 포인터
-- **`sfp`(stack frame pointer)**: 이전 스택 프레임의 가리키는 포인터
-- **`rip`(instruction pointer)**: 함수가 종료된 후 실행될 다음 명령어의 주소
-
-### 스택 프레임 과정
-
-- **프롤로그(prologue): 함수가 호출될 때 스택 프레임을 설정**
-- **에필로그(epilogue): 함수가 종료될 때 스택 프레임을 정리**
-
-프롤로그 → | call | push rbp | mov rbp, rsp | sub rsp, 크기
--- | -- | -- | -- | --
-  |   |   |   | `←sp`
-  |   |   |   | var2
-  |   | `←bp` |  `←bp/sp` | var1 `←bp` 
-  | `←bp`| sfp | sfp | sfp
- `←bp` | rip | rip | rip | rip
-buf | buf | buf | buf | buf
-sfp `←sp` | sfp `←sp` | sfp `←sp` | sfp | sfp
-rip | rip | rip | rip | rip
-  | ret | pop rbp | leave | 에필로그 ←
-
-### 스택 프레임 매크로 예시 (with nasm)
-```nasm
-%macro  prologue 1
-    push    rbp        ; 이전 베이스 포인터 저장
-    mov     rbp, rsp   ; 베이스 포인터 설정
-    sub     rsp, %1    ; 스택 공간 예약
-    push    rbx
-    push    r12
-    push    r13
-    push    r14
-    push    r15
-%endmacro
-
-%macro  epilogue 0
-    pop     r15
-    pop     r14
-    pop     r13
-    pop     r12
-    pop     rbx
-    leave              ; 스택 공간 정리
-    pop     rbp        ; 이전 베이스 포인터 복구
-    ret                ; 함수 종료
-%endmacro
-
-sum:
-    prologue 8               ; 8byte 공간 확보
-    mov dword [rbp],     rdi ; int a = 3
-    mov dword [rbp - 4], rsi ; int b = 7
-    mov rax, dword [rbp]     ; rax  = a
-    add rax, dword [rbp - 4] ; rax += b
-    epilogue
-
-caller:
-    push rdi
-    push rsi
-    mov rdi, 3
-    mov rsi, 7
-    call sum
-    pop rsi
-    pop rdi
-```
+# 
