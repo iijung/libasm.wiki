@@ -17,6 +17,8 @@
 
 # NASM 작성 팁
 
+[스택 프레임(Stack Frame)](스택-프레임(Stack-Frame))
+
 [시스템 호출](시스템-호출)
 
 [함수 호출 규약](함수-호출-규약(Calling-Convention))
