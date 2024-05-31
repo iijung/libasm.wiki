@@ -1,9 +1,12 @@
 # Hello, world 출력
+## 빌드
 ```sh
 $ ./nasm -f elf64 -D __LINUX__ -o hello.o hello.s
 $ ld -o hello hello.o
 $ ./hello
 ```
+
+## 코드 
 ```asm
 ; define syscall number in linux, macos 
 %ifdef __LINUX__
