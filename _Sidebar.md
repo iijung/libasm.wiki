@@ -15,6 +15,8 @@
 
 [NASM 사용법](NASM-사용법)
 
+[NASM 샘플](NASM-샘플)
+
 # NASM 작성 팁
 
 [함수 호출 규약](함수-호출-규약(Calling-Convention))
