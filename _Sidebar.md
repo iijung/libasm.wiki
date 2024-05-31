@@ -25,6 +25,8 @@
 
 [함수 호출 규약](함수-호출-규약(Calling-Convention))
 
+[스택 정렬(Stack Align)](스택-정렬(Stack-Align))
+
 [스택 프레임(Stack Frame)](스택-프레임(Stack-Frame))
 
 [시스템 호출](시스템-호출)
