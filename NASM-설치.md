@@ -15,6 +15,7 @@ $ make -f nasm.mk clean  # 빌드 디렉토리 삭제
 $ make -f nasm.mk fclean # nasm, ndisasm, man 문서 삭제
 ```
 ```Makefile
+# nasm.mk
 .DELETE_ON_ERROR:
 .DEFAULT_GOALS  := all
 
