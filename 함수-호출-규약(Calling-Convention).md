@@ -1,5 +1,4 @@
-
- **함수를 호출할 때 파라미터를 어떤 방식으로 전달할지 정해놓은 규약**
+## 함수를 호출할 때 파라미터를 어떤 방식으로 전달할지 정해놓은 규약
 > 아키텍쳐, 운영체제, 컴파일러에 따라 달라지므로 자세한 내용은 [함수 호출 규약 목록](https://en.wikipedia.org/wiki/X86_calling_conventions#List_of_x86_calling_conventions) 참고
 > 
 > 윈도우의 경우 [x64 ABI 규칙](https://learn.microsoft.com/en-us/cpp/build/x64-software-conventions?view=msvc-170) 참고
@@ -16,4 +15,7 @@
   - `Caller`: 호출자가 책임지고 스택 정리
   - `Callee`: 피호출자가 책임지고 스택 정리
 
-# 
+
+
+## 프로그램 실행에 따른 스택 변화
+![image](https://github.com/iijung/libasm/assets/55140902/1836bc88-bcc6-4289-8e8f-58d82a2bf5fb)
