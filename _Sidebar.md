@@ -18,4 +18,6 @@
 
 # NASM(Netwide Assembler)
 
+[NASM 설치](NASM-설치)
+
 # Debugging
