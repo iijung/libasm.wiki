@@ -16,7 +16,7 @@
 
 [함수 호출 규약](함수-호출-규약(Calling-Convention))
 
-# [NASM(Netwide Assembler)](https://nasm.us/docs.php)
+# NASM(Netwide Assembler
 
 [NASM 설치](NASM-설치)
 
