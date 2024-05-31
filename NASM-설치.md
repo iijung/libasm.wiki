@@ -8,7 +8,12 @@ $ sudo apt install nasm
 ```
 
 ## 소스 코드 빌드
-- 아래의 내용으로 Makefile 생성 후 `make` 실행
+```sh
+$ vi nasm.mk
+$ make -f nasm.mk all    # nasm, ndisasm, man 문서 생성
+$ make -f nasm.mk clean  # 빌드 디렉토리 삭제
+$ make -f nasm.mk fclean # nasm, ndisasm, man 문서 삭제
+```
 ```Makefile
 .DELETE_ON_ERROR:
 .DEFAULT_GOALS  := all
