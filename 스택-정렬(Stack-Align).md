@@ -2,7 +2,7 @@
 - C 함수를 호출할 때는 스택이 16 byte로 정렬되어 있어야 한다.
 - 간단히 말해서 레지스터 `sp`가 16의 배수가 아니라면 오류가 발생한다.
 
-## 자동 정렬 매크로 (with NASM)
+### 자동 정렬 매크로 (with NASM)
 ```asm
 %macro  safe_call 1
     push    rbp
