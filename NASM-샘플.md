@@ -51,3 +51,16 @@ _start:
 - loader에 의해 _start 심볼이 가장 먼저 실행된다.
   > https://ayedaemon.medium.com/debugging-c-code-b5bf7fe402ee
 ![image](https://github.com/iijung/libasm/assets/55140902/1a75b206-f1ac-47ff-942a-9ef61ded35de)
+
+# [참고] 메모리 영역(Section)
+ 주 기억장치에 바이트가 재배치 될 수 있는 오브젝트 파일의 가장 작은 단위 
+> 섹션명은 파일 형식에 따라 조금씩 달라질 수 있으므로 [NASM 출력 형식](https://www.nasm.us/xdoc/2.14rc14/html/nasmdoc7.html) 참고 
+
+주소 | 배치 | 영역(Section) | 용도
+-- | -- | -- | --
+`0x00000000` | ROM | TEXT (.text) | ro 기계어 코드 (op code)
+  | ROM | DATA (.rodata) | ro 문자열 및 리터럴 상수 (const)
+  | RAM | DATA  (.data) | rw 초기화 된 전역/정적 변수
+  | RAM | BSS (Block Stated by Symbol) | rw 초기화 안 된 전역/정적 변수 (0 자동 초기화)
+  | RAM | HEAP | 동적 할당
+`0xffffffff` | RAM | STACK | 지역 변수
