@@ -7,19 +7,18 @@
 
 [레지스터](레지스터)
 
-
-# Assembly
+# NASM(Netwide Assembler)
 
 [어셈블리어](어셈블리어)
-
-[시스템 호출](시스템-호출)
-
-[함수 호출 규약](함수-호출-규약(Calling-Convention))
-
-# NASM(Netwide Assembler)
 
 [NASM 설치](NASM-설치)
 
 [NASM 사용법](NASM-사용법)
+
+# NASM 작성 팁
+
+[시스템 호출](시스템-호출)
+
+[함수 호출 규약](함수-호출-규약(Calling-Convention))
 
 # Debugging
