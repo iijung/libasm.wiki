@@ -20,6 +20,6 @@
 
 [NASM 설치](NASM-설치)
 
-[NASM 빌드](NASM-빌드)
+[NASM 사용법](NASM-사용법)
 
 # Debugging
